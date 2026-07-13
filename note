@@ -1,0 +1,77 @@
+Building a bookstore application using springboot,spring cloud and docker
+github: https://github.com/sivaprasadreddy/spring-boot-microservices-course
+    Todo
+Build Catalog service, Order service, Notification service
+Api gateway: delegate request to one of the services
+    Security
+OAuth2
+    Identity provider
+Keycloak
+    Event brooker
+RabbitMQ
+    Deployed on Kubernate
+This deployment platform does not need Eureka server cos the service spring clouds provide is also on kubernate.
+Eureka server is a loadbalncer
+In Kubernate, there is a service that already provides the load balancing concept.
+    Spring boot Microservices
+    -Introduction to microservices Architecture
+Microservices is architectural style where large applications are composed of small services
+that provide specific business capabilities that can be deployed and managed independently.
+    -Monoliths vs MicroServices - Pros & Cons
+Monoliths architecture pros and cons
+    pros                                    cons
+Simpler development                         Difficult to scale sub-systems(modules)
+Easier testing and debugging                Difficult to adopt new technologies
+Simpler Deployment                          Higher chance to become big ball of mud
+MicroServices architecture aka distributed computing solves all the problems of Monoliths architecture.
+If you need a simple application, do not use distributed computing.
+But every architecture comes with its own pros and cons
+MicroServices pros and cons
+    pros                                        Cons
+can scale individual service                    Difficult to build & Manage distributed systems
+smaller code bases                              Difficult to test & Debug
+Easy to adopt new technologies if needed        Complex deployment process, performance issues
+
+    Why rabitmq and not kafka
+We use technology based off of the team strength.
+Only one service is consuming our event, so our application doesn't need kafka like functionality.
+
+    Spring cloud config
+We use spring cloud modules to build micro services in spring boot.
+One of them is spring cloud config
+Instead of using application.properties, we can put all our application configuration in a central location(repository) and we can use spring cloud config modules.
+So when we start the application, it will talk to the repository and fetch all the configuration.
+    Service registry
+Spring cloud supports Service registry like eureka, consul etc
+The concept is we do not run one instance of a service in production, we run multiple instances.
+If the client want to talk to any of the services, they will talk through the service registry(eureka server)
+So if any of the service is down and the client calls a service, eureka server will automatically bring any one that is up.
+    Kubernetes
+This has a similar feature of the service registry.
+In Kubernetes, each services run as a pod
+If you run a service, Kubernetes will automatically serve as a load balancer.
+since we are running on kubernates, there's no reason to use a service registry.
+    SDKMAN
+This helps you install and switch between java versions
+
+Todo 2
+create a catalog-service project with the following dependencies
+Spring Web: for building restful apis
+Validation: for bean validation
+Spring Data JPA:
+PostgreSQL Driver
+Flyway Migration: for database migration
+Spring Boot Actuator: for monitoring
+Prometheus: for monitoring
+Testcontainers: for testing
+Spring Boot DevTools
+Spring Configuration Processor
+
+Add catalog service as a module to the root project
+In TestcontainersConfiguration change the progres from latest to 16-alpine
+
+-Configure code formatting, swagger
+-Setup Docker Compose for Local Development
+-Setup Cl using Github actions
+
+
